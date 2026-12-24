@@ -1,0 +1,10 @@
+// Image Signature | Sushyant John Watkinson | https://sushyant.com
+const NAME = 'image-signature-', CACHE = NAME + '341da8284209', FILES = ["app.webmanifest","assets/App.C5SfjwI8.css","assets/App.astro_astro_type_script_index_0_lang.CeLn262l.js","assets/Vazirmatn-RD-FD-NL-Bold.D5U6USBf.woff2","assets/Vazirmatn-RD-FD-NL-Medium.C8TdKFTm.woff2","assets/Vazirmatn-RD-FD-NL-Regular.DYVDQ-l1.woff2","assets/Vazirmatn-RD-FD-NL-SemiBold.D6fqPOC3.woff2","assets/Vazirmatn-RD-SemiBold.DnjaLfqB.woff2","assets/caveat-latin-600-normal.zlTlWIYU.woff2","assets/instrument-serif-latin-400-normal.DnYpCC2O.woff2","assets/inter-cyrillic-ext-wght-normal.msQlbvh4.woff2","assets/inter-cyrillic-wght-normal.2agz58b6.woff2","assets/inter-latin-ext-wght-normal.D1UEuuI2.woff2","assets/inter-latin-wght-normal.B-_oQOMI.woff2","assets/jetbrains-mono-latin-600-normal.C8RAYTDA.woff2","de/","es/","flags/de.svg","flags/en.svg","flags/es.svg","flags/fr.svg","flags/pe.svg","flags/ru.svg","flags/zh.svg","fr/","icon.svg","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","./","pe/","ru/","zh/"];
+addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => skipWaiting())));
+addEventListener('activate', (e) => e.waitUntil(caches.keys().then((all) => Promise.all(all.filter((k) => k.startsWith(NAME) && k !== CACHE).map((k) => caches.delete(k)))).then(() => clients.claim())));
+addEventListener('fetch', (e) => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin || !url.href.startsWith(registration.scope)) return;
+  if (e.request.mode === 'navigate') e.respondWith(fetch(e.request).catch(() => caches.match(e.request, { cacheName: CACHE, ignoreSearch: true }).then((r) => r || caches.match('./', { cacheName: CACHE }))));
+  else e.respondWith(caches.match(e.request, { cacheName: CACHE, ignoreSearch: true }).then((r) => r || fetch(e.request)));
+});
