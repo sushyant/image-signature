@@ -4,7 +4,7 @@
 
 Put your name, website, copyright and signature on your images. It runs in your browser, and no file is uploaded.
 
-**[Open the tool](https://sushyant.github.io/image-signature/)**, also in [پارسی](https://sushyant.github.io/image-signature/pe/), [Français](https://sushyant.github.io/image-signature/fr/), [Deutsch](https://sushyant.github.io/image-signature/de/), [Español](https://sushyant.github.io/image-signature/es/), [Русский](https://sushyant.github.io/image-signature/ru/) and [中文](https://sushyant.github.io/image-signature/zh/).
+**[Open the tool](https://sushyant.github.io/image-signature/)**
 
 ## What it does
 
